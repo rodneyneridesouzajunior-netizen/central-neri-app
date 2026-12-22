@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Central do Neri 2.0</title>
+  <meta name="theme-color" content="#070A10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Central Neri">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Tela de Login 5G (exibida apenas fora de casa no acesso Nuvem 5G) -->
+  <section id="login-overlay" class="login-overlay" hidden>
+    <div class="login-card">
+      <div class="brand-mark">⚡</div>
+      <h1>Central do Neri <span>2.0</span></h1>
+      <p class="login-sub">Acesso Remoto 5G Criptografado · Sala de Controle</p>
+      <form id="login-form">
+        <label class="field">
+          <span>E-mail do Neri</span>
+          <input id="login-email" type="email" autocomplete="username" value="rodneyneridesouzajunior@gmail.com" required>
+        </label>
+        <label class="field">
+          <span>Senha da Central 5G</span>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Digite sua senha da Central" required>
+        </label>
+        <button type="submit" class="btn btn-gold btn-block" id="login-btn">Conectar na Central via 5G</button>
+        <p id="login-error" class="login-error" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cabeçalho Compacto -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Central do Neri <small>2.0</small></h1>
+        <p id="status-subtitle">Iniciando motor Zero-Engasgo…</p>
+      </div>
+    </div>
+    <div class="topbar-pills">
+      <span id="conn-pill" class="pill pill-warn">Conectando…</span>
+      <span id="energy-pill" class="pill pill-cyan">⚡ 0 W</span>
+    </div>
+  </header>
+
+  <!-- Barra Fixa de Comandos Rápidos (1-Toque Sem Conflito) -->
+  <section class="quick-bar" aria-label="Comandos Rápidos">
+    <button class="qbtn" data-scene="start_cinema">
+      <span class="qicon">🎬</span>
+      <strong>Cinema Mac</strong>
+      <small>HDMI 3 · Atmos</small>
+    </button>
+    <button class="qbtn" data-scene="start_ps5_pro">
+      <span class="qicon">🎮</span>
+      <strong>Jogos PS5</strong>
+      <small>HDMI 2 · 3000lm</small>
+    </button>
+    <button class="qbtn" data-scene="projector_only">
+      <span class="qicon">📽️</span>
+      <strong>Só Projetor</strong>
+      <small>Sem Conflito</small>
+    </button>
+    <button class="qbtn" data-scene="start_htpc">
+      <span class="qicon">🖥️</span>
+      <strong>HTPC madVR</strong>
+      <small>HDMI 1 · Slot 1</small>
+    </button>
+    <button class="qbtn" data-scene="popcorn" id="qbtn-popcorn">
+      <span class="qicon">🍿</span>
+      <strong>Pipoca</strong>
+      <small>Pausa + Luz</small>
+    </button>
+    <button class="qbtn" data-scene="open_tidal">
+      <span class="qicon">🎵</span>
+      <strong>Música Hi-Fi</strong>
+      <small>192kHz · 2.2</small>
+    </button>
+    <button class="qbtn qbtn-danger" data-scene="end_all">
+      <span class="qicon">⏻</span>
+      <strong>Desligar</strong>
+      <small>Encerrar Sala</small>
+    </button>
+  </section>
+
+  <!-- Navegação Enxuta de 4 Abas -->
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="sala" role="tab" aria-selected="true">🎬 Sala & Som</button>
+    <button class="tab" data-tab="clima" role="tab" aria-selected="false">❄️ Clima & Luz</button>
+    <button class="tab" data-tab="energia" role="tab" aria-selected="false">⚡ Energia kW</button>
+    <button class="tab" data-tab="ajustes" role="tab" aria-selected="false">⚙️ Ajustes & 5G</button>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container">
+    <!-- ABA 1: SALA, RECEIVER, PROJETOR, IINA & PS5 PRO -->
+    <section id="tab-sala" class="tab-panel is-active">
+      <!-- Onkyo TX-RZ50 -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>🔊 Onkyo TX-RZ50 · 5.2.4 Dirac DLBC</h2>
+            <p id="onkyo-sub">Verificando receiver na rede…</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn btn-sm" data-cmd="onkyo" data-action="power" data-on="true">Ligar</button>
+            <button class="btn btn-sm btn-ghost" data-cmd="onkyo" data-action="power" data-on="false">Standby</button>
+          </div>
+        </div>
+
+        <div class="vol-row">
+          <button class="btn btn-icon" data-cmd="onkyo" data-action="volume_step" data-delta="-2">−</button>
+          <div class="vol-slider-wrap">
+            <div class="vol-label">
+              <span>Volume Principal</span>
+              <strong id="onkyo-vol-text">--%</strong>
+            </div>
+            <input type="range" id="onkyo-vol-slider" min="10" max="85" value="50">
+          </div>
+          <button class="btn btn-icon" data-cmd="onkyo" data-action="volume_step" data-delta="2">+</button>
+          <button class="btn btn-sm" id="onkyo-mute-btn" data-cmd="onkyo" data-action="mute_toggle">Mudo</button>
+        </div>
+
+        <div class="sub-label">Entradas HDMI 2.1 (40 Gbps · 8K Enhanced)</div>
+        <div class="grid-3">
+          <button class="btn chip" id="in-htpc" data-cmd="onkyo" data-action="set_input" data-code="htpc">HDMI 1 · HTPC</button>
+          <button class="btn chip" id="in-ps5" data-cmd="onkyo" data-action="set_input" data-code="ps5">HDMI 2 · PS5 Pro</button>
+          <button class="btn chip" id="in-mac" data-cmd="onkyo" data-action="set_input" data-code="mac">HDMI 3 · Mac M4</button>
+        </div>
+
+        <div class="sub-label">Slots Dirac Live Bass Control (Intactos) & Voz</div>
+        <div class="grid-3">
+          <button class="btn chip" id="dirac-1" data-cmd="onkyo" data-action="set_dirac_slot" data-slot="1">Slot 1 · Cinema</button>
+          <button class="btn chip" id="dirac-2" data-cmd="onkyo" data-action="set_dirac_slot" data-slot="2">Slot 2 · +9,5 dB</button>
+          <button class="btn chip" id="dirac-3" data-cmd="onkyo" data-action="set_dirac_slot" data-slot="3">Slot 3 · Suave/HiFi</button>
+        </div>
+
+        <div class="grid-4 mt-8">
+          <button class="btn btn-sm" data-cmd="sound_mode" data-mode="cinema_reference">Dolby Atmos</button>
+          <button class="btn btn-sm" data-cmd="sound_mode" data-mode="cinema_dtsx">DTS:X / IMAX</button>
+          <button class="btn btn-sm" data-cmd="sound_mode" data-mode="night_voice">Madrugada</button>
+          <button class="btn btn-sm" data-cmd="onkyo" data-action="vocal_step" data-delta="1">Voz +1</button>
+        </div>
+      </article>
+
+      <!-- Projetor Vidda C2 Ultra & Player IINA -->
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>📽️ Projetor Vidda C2 Ultra</h2>
+              <p id="proj-sub">Triplo Laser 4K · Keystone Protegido</p>
+            </div>
+            <span id="proj-badge" class="badge">Standby</span>
+          </div>
+          <div class="grid-3">
+            <button class="btn btn-gold" data-scene="projector_only">Só Projetor ON</button>
+            <button class="btn" data-cmd="projector" data-action="power_off">Desligar</button>
+            <button class="btn" data-cmd="projector" data-action="focus_adjust">Foco Laser</button>
+          </div>
+          <div class="grid-3 mt-8">
+            <button class="btn btn-sm" data-cmd="projector" data-action="hdmi_input" data-port="1">HDMI 1 (eARC)</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="hdmi_input" data-port="2">HDMI 2</button>
+            <button class="btn btn-sm" data-cmd="ebl" data-action="restore_lens_preset" data-name="user_saved">Keystone Salvo</button>
+          </div>
+          <div class="dpad mt-10">
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="BACK">↩ Voltar</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="UP">▲</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="HOME">⌂ Home</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="LEFT">◀</button>
+            <button class="btn btn-sm btn-gold" data-cmd="projector" data-action="remote_key" data-key="OK">OK</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="RIGHT">▶</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="MENU">☰ Menu</button>
+            <button class="btn btn-sm" data-cmd="projector" data-action="remote_key" data-key="DOWN">▼</button>
+            <button class="btn btn-sm" data-cmd="onkyo" data-action="unlock_hdmi">⚡ Sync HDMI</button>
+          </div>
+        </article>
+
+        <!-- PlayStation 5 Pro & Player Cinema -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>🎮 PlayStation 5 Pro & Player</h2>
+              <p id="ps5-sub">Zero-Delay 3000lm · HDMI 2</p>
+            </div>
+            <span id="ps5-badge" class="badge">Repouso</span>
+          </div>
+          <div class="grid-3">
+            <button class="btn btn-gold" data-cmd="ps5" data-action="wake">Ligar Jogos</button>
+            <button class="btn" data-cmd="ps5" data-action="night_mode">PS5 Noturno</button>
+            <button class="btn btn-danger-outline" data-cmd="ps5" data-action="end_session">Desligar Jogos</button>
+          </div>
+          <div class="grid-2 mt-8">
+            <button class="btn btn-sm" data-cmd="ps5" data-action="sound_mode" data-mode="atmos_impact">💥 Atmos Impact</button>
+            <button class="btn btn-sm" data-cmd="ps5" data-action="sound_mode" data-mode="rpg_dialogue">🗣️ Diálogo RPG +2</button>
+          </div>
+
+          <hr class="sep">
+          <div class="sub-label" id="player-sub">🎞️ Player IINA / Stremio (Legenda PT-BR 1-Toque)</div>
+          <div class="grid-4">
+            <button class="btn btn-sm" data-cmd="player" data-action="toggle_pause">⏯ Play/Pause</button>
+            <button class="btn btn-sm" data-cmd="player" data-action="toggle_sub">💬 Legenda [L]</button>
+            <button class="btn btn-sm" data-cmd="player" data-action="toggle_dub">🎙️ Dub/Orig</button>
+            <button class="btn btn-sm" data-cmd="player" data-action="toggle_hud">📊 Painel J</button>
+          </div>
+          <div class="grid-2 mt-8">
+            <button class="btn btn-sm" data-scene="open_stremio">🟣 Abrir Stremio</button>
+            <button class="btn btn-sm" data-scene="play_clipboard">📋 Rodar Link Copiado</button>
+          </div>
+          <form id="yt-form" class="inline-form mt-8">
+            <input type="text" id="yt-input" placeholder="Buscar vídeo/show YouTube 4K HDR…">
+            <button type="submit" class="btn btn-sm btn-gold">▶ 4K</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 2: CLIMA, TELÃO & ILUMINAÇÃO -->
+    <section id="tab-clima" class="tab-panel" hidden>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>❄️ Ar LG Dual Inverter 22.000 BTUs</h2>
+              <p id="ac-sub">Sala de Cinema · 220V</p>
+            </div>
+            <span id="ac-badge" class="badge">Desligado</span>
+          </div>
+          <div class="temp-hero">
+            <button class="btn btn-icon-lg" data-cmd="climate" data-action="temp_step" data-delta="-1">−</button>
+            <div class="temp-readout">
+              <strong id="ac-temp-text">21°C</strong>
+              <small id="ac-room-sensor">Climatização Silenciosa</small>
+            </div>
+            <button class="btn btn-icon-lg" data-cmd="climate" data-action="temp_step" data-delta="1">+</button>
+          </div>
+          <div class="grid-3">
+            <button class="btn btn-gold" data-cmd="climate" data-action="set_power" data-on="true">Ligar Ar</button>
+            <button class="btn" data-cmd="climate" data-action="set_power" data-on="false">Desligar Ar</button>
+            <button class="btn" data-cmd="climate" data-action="toggle_silent">Modo Silêncio</button>
+          </div>
+          <div class="grid-3 mt-8">
+            <button class="btn btn-sm" data-cmd="climate" data-action="apply_preset" data-preset="cinema_21">🎬 Cinema 21°C</button>
+            <button class="btn btn-sm" data-cmd="climate" data-action="apply_preset" data-preset="turbo_18">🧊 Turbo 18°C</button>
+            <button class="btn btn-sm" data-cmd="climate" data-action="apply_preset" data-preset="eco_23">🌿 Eco 23°C</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>🖼️ Telão 120", Luzes & Ventilação</h2>
+              <p>Automação RF / IR / Tuya da Sala</p>
+            </div>
+          </div>
+
+          <div class="sub-label">Telão Tensionado 120"</div>
+          <div class="grid-3">
+            <button class="btn btn-gold" data-cmd="climate" data-action="screen_down">⬇ Descer</button>
+            <button class="btn" data-cmd="climate" data-action="screen_stop">⏸ Parar</button>
+            <button class="btn" data-cmd="climate" data-action="screen_up">⬆ Subir</button>
+          </div>
+
+          <div class="sub-label mt-10">Iluminação da Sala</div>
+          <div class="grid-3">
+            <button class="btn" data-cmd="climate" data-action="light_off">🌑 Apagar Tudo</button>
+            <button class="btn" data-cmd="climate" data-action="light_popcorn">🍿 Meia-Luz</button>
+            <button class="btn" data-cmd="climate" data-action="light_on">💡 Acender</button>
+          </div>
+
+          <div class="sub-label mt-10">Ventiladores de Teto</div>
+          <div class="grid-4">
+            <button class="btn btn-sm" data-cmd="climate" data-action="fan_off">Desligar</button>
+            <button class="btn btn-sm" data-cmd="climate" data-action="fan_speed_1">Vel 1</button>
+            <button class="btn btn-sm" data-cmd="climate" data-action="fan_speed_3">Vel 3</button>
+            <button class="btn btn-sm" data-cmd="climate" data-action="fan_breeze">Brisa</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 3: ENERGIA (kW, kWh, R$ & TOMADAS 10A/20A) -->
+    <section id="tab-energia" class="tab-panel" hidden>
+      <div class="kpi-grid">
+        <article class="kpi">
+          <span>Potência Agora</span>
+          <strong id="kpi-kw">0,000 kW</strong>
+          <small id="kpi-w">0 W instantâneos</small>
+        </article>
+        <article class="kpi">
+          <span>Custo Agora</span>
+          <strong id="kpi-cost-hr">R$ 0,00/h</strong>
+          <small id="kpi-tariff-sub">Tarifa R$ 0,92/kWh</small>
+        </article>
+        <article class="kpi">
+          <span>Consumo Hoje</span>
+          <strong id="kpi-today-brl">R$ 0,00</strong>
+          <small id="kpi-today-kwh">0,000 kWh hoje</small>
+        </article>
+        <article class="kpi">
+          <span>Acumulado Mês</span>
+          <strong id="kpi-month-brl">R$ 0,00</strong>
+          <small id="kpi-month-kwh">0,000 kWh no mês</small>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>🔌 Tomadas Inteligentes & Trava Inverter 20A</h2>
+            <p>Medição em tempo real (Watts, Volts, Amperes, kWh e R$) sincronizada na nuvem</p>
+          </div>
+          <button class="btn btn-sm btn-gold" data-cmd="energy" data-action="sync">🔄 Sincronizar Tuya/Mibo</button>
+        </div>
+
+        <div id="plugs-list" class="plugs-list"></div>
+
+        <details class="details-box mt-10">
+          <summary>➕ Configurar Tarifa CEMIG (R$/kWh) ou Adicionar/Renomear Tomada</summary>
+          <div class="details-body">
+            <form id="tariff-form" class="inline-form">
+              <label>Tarifa R$/kWh:</label>
+              <input type="number" id="tariff-input" step="0.01" min="0.10" max="5.00" value="0.92">
+              <button type="submit" class="btn btn-sm btn-gold">Salvar Tarifa</button>
+            </form>
+
+            <form id="plug-config-form" class="plug-form mt-10">
+              <input type="text" id="p-id" placeholder="ID da tomada (ex: ar-sala-20a ou Device ID Tuya)" required>
+              <input type="text" id="p-name" placeholder="Nome (ex: Rack Cinema / Ar LG 22.000 BTUs)" required>
+              <select id="p-amps">
+                <option value="20">Tomada 20A (Ar / Alta Potência)</option>
+                <option value="16">Tomada 16A</option>
+                <option value="10">Tomada 10A (Padrão)</option>
+              </select>
+              <label class="chk">
+                <input type="checkbox" id="p-lock" checked>
+                <span>🛡️ Ativar Trava Inverter (impede corte brusco no compressor)</span>
+              </label>
+              <button type="submit" class="btn btn-sm btn-gold">Salvar Tomada</button>
+            </form>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ABA 4: AJUSTES, ANTI-CEC, ALEXA & IPHONE 5G -->
+    <section id="tab-ajustes" class="tab-panel" hidden>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>🛡️ Blindagem Anti-CEC & Portas HDMI</h2>
+              <p>Zero conflito ao ligar Projetor, Cinema ou PS5 Pro</p>
+            </div>
+            <span class="badge badge-ok">Blindado</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>HDMI 1 (BD/DVD · Código 10):</strong> HTPC Branco madVR</li>
+            <li><strong>HDMI 2 (GAME · Código 02):</strong> PlayStation 5 Pro (40 Gbps)</li>
+            <li><strong>HDMI 3 (CBL/SAT · Código 01):</strong> MacBook Pro M4 Pro</li>
+            <li><strong>Guardião Auto-DualSense:</strong> Desativado (não rouba cena por CEC)</li>
+          </ul>
+          <button class="btn btn-gold btn-block mt-10" data-scene="lock_anti_cec">🛡️ Reaplicar Trava Anti-CEC em Todos os Aparelhos</button>
+
+          <hr class="sep">
+          <div class="sub-label">🗣️ Comandos de Voz Limpos na Alexa (Ponte Matter)</div>
+          <ul class="clean-list">
+            <li><em>"Alexa, ligar Projetor Laser"</em> → Liga <strong>só o projetor</strong></li>
+            <li><em>"Alexa, ligar Cinema do Neri"</em> → Liga Projetor + Onkyo HDMI 3 + Atmos</li>
+            <li><em>"Alexa, ligar PlayStation"</em> / <em>"desligar PlayStation"</em> → Liga/Desliga Jogos PS5 Pro</li>
+            <li><em>"Alexa, ligar Pausa Pipoca"</em> / <em>"Música Hi-Fi"</em></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>☁️ Acesso Celular 5G & Ponte Supabase</h2>
+              <p id="cloud-sub">Controle de qualquer lugar fora de casa</p>
+            </div>
+            <span id="cloud-badge" class="badge">Verificando</span>
+          </div>
+          <p class="help-text">Salve o aplicativo 5G na Tela de Início do seu iPhone para controlar a casa e ver o consumo em kW/R$ de qualquer lugar do mundo:</p>
+          <div class="grid-2 mt-8">
+            <a class="btn btn-gold" href="https://rodneyneridesouzajunior-netizen.github.io/central-neri-app/" target="_blank" rel="noopener">🌐 Abrir Web App 5G</a>
+            <a class="btn" id="install-5g-profile" href="/iphone.mobileconfig?mode=5g">📱 Instalar no iPhone (5G)</a>
+          </div>
+          <div class="mt-10" id="logout-wrap" hidden>
+            <button class="btn btn-sm btn-danger-outline" id="logout-5g-btn">Encerrar Sessão 5G neste Aparelho</button>
+          </div>
+
+          <hr class="sep">
+          <details class="details-box">
+            <summary>🎮 Vincular PIN Remote Play do PS5 Pro (Acordar pela Rede)</summary>
+            <div class="details-body">
+              <p class="help-text">No PS5 Pro: Configurações → Sistema → Uso Remoto → Vincular Dispositivo.</p>
+              <form id="ps5-pair-form" class="plug-form mt-8">
+                <input type="text" id="ps5-acc" placeholder="Seu PSN Account ID (Base64/Hex/Número)" required>
+                <input type="text" id="ps5-pin" placeholder="Código PIN de 8 dígitos na tela do PS5" maxlength="10" required>
+                <button type="submit" class="btn btn-sm btn-gold">Vincular PS5 Pro</button>
+              </form>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de Feedback Rápido -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "Central do Neri 2.0",
+  "short_name": "Central Neri",
+  "description": "Cockpit Central do Neri 2.0 — Casa, Energia kW/R$, Clima, Cinema 5.2.4 e PS5 Pro (Wi-Fi + 5G)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070A10",
+  "theme_color": "#070A10",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
