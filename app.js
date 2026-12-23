@@ -1110,15 +1110,32 @@
       });
     });
 
+    $("#toggle-pw-btn")?.addEventListener("click", () => {
+      const pwInput = $("#login-password");
+      const toggleBtn = $("#toggle-pw-btn");
+      if (!pwInput || !toggleBtn) return;
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      toggleBtn.textContent = showing ? "👁️ Mostrar" : "🙈 Ocultar";
+    });
+
     $("#login-form")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const errEl = $("#login-error");
       const btn = $("#login-btn");
+      const emailVal = $("#login-email").value;
+      const pwVal = $("#login-password").value;
       errEl.hidden = true;
       btn.disabled = true;
       btn.textContent = "Autenticando via 5G…";
       try {
-        await loginCloud5G($("#login-email").value, $("#login-password").value);
+        await loginCloud5G(emailVal, pwVal);
+        if (window.PasswordCredential) {
+          try {
+            const cred = new window.PasswordCredential({ id: emailVal, password: pwVal });
+            await navigator.credentials.store(cred);
+          } catch (_) {}
+        }
         $("#login-overlay").hidden = true;
         await fetchCloudHubState();
         showToast("☁️ Conectado à Central do Neri 2.0 via 5G!");

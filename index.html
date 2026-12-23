@@ -20,14 +20,17 @@
       <div class="brand-mark">⚡</div>
       <h1>Central do Neri <span>2.0</span></h1>
       <p class="login-sub">Acesso Remoto 5G Criptografado · Sala de Controle</p>
-      <form id="login-form">
+      <form id="login-form" method="post" action="#">
         <label class="field">
           <span>E-mail do Neri</span>
-          <input id="login-email" type="email" autocomplete="username" value="rodneyneridesouzajunior@gmail.com" required>
+          <input id="login-email" name="username" type="email" autocomplete="username" value="rodneyneridesouzajunior@gmail.com" required>
         </label>
         <label class="field">
           <span>Senha da Central 5G</span>
-          <input id="login-password" type="password" autocomplete="current-password" placeholder="Digite sua senha da Central" required>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha da Central" style="flex:1;" required>
+            <button type="button" class="btn btn-sm" id="toggle-pw-btn" aria-label="Mostrar senha" style="white-space:nowrap;">👁️ Mostrar</button>
+          </div>
         </label>
         <button type="submit" class="btn btn-gold btn-block" id="login-btn">Conectar na Central via 5G</button>
         <p id="login-error" class="login-error" hidden></p>
