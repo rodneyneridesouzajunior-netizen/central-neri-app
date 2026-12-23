@@ -46,7 +46,7 @@
     </div>
     <div class="topbar-pills">
       <span id="conn-pill" class="pill pill-warn">Conectando…</span>
-      <span id="energy-pill" class="pill pill-cyan">⚡ 0 W</span>
+      <span id="energy-pill" class="pill pill-cyan">⚡ 0,000 kW</span>
     </div>
   </header>
 
@@ -54,18 +54,18 @@
   <section class="quick-bar" aria-label="Comandos Rápidos">
     <button class="qbtn" data-scene="start_cinema">
       <span class="qicon">🎬</span>
-      <strong>Cinema Mac</strong>
+      <strong>Ligar Cinema</strong>
       <small>HDMI 3 · Atmos</small>
     </button>
     <button class="qbtn" data-scene="start_ps5_pro">
       <span class="qicon">🎮</span>
-      <strong>Jogos PS5</strong>
+      <strong>Ligar Jogos</strong>
       <small>HDMI 2 · 3000lm</small>
     </button>
     <button class="qbtn" data-scene="projector_only">
       <span class="qicon">📽️</span>
-      <strong>Só Projetor</strong>
-      <small>Sem Conflito</small>
+      <strong>Ligar Projetor</strong>
+      <small>Só Projetor</small>
     </button>
     <button class="qbtn" data-scene="start_htpc">
       <span class="qicon">🖥️</span>
@@ -82,9 +82,14 @@
       <strong>Música Hi-Fi</strong>
       <small>192kHz · 2.2</small>
     </button>
-    <button class="qbtn qbtn-danger" data-scene="end_all">
+    <button class="qbtn qbtn-danger" data-scene="end_ps5_pro">
+      <span class="qicon">🎮</span>
+      <strong>Desligar Jogos</strong>
+      <small>PS5 + Sala</small>
+    </button>
+    <button class="qbtn qbtn-danger" data-scene="end_cinema">
       <span class="qicon">⏻</span>
-      <strong>Desligar</strong>
+      <strong>Desligar Cinema</strong>
       <small>Encerrar Sala</small>
     </button>
   </section>
@@ -160,7 +165,7 @@
             <span id="proj-badge" class="badge">Standby</span>
           </div>
           <div class="grid-3">
-            <button class="btn btn-gold" data-scene="projector_only">Só Projetor ON</button>
+            <button class="btn btn-gold" data-scene="projector_only">Ligar Projetor</button>
             <button class="btn" data-cmd="projector" data-action="power_off">Desligar</button>
             <button class="btn" data-cmd="projector" data-action="focus_adjust">Foco Laser</button>
           </div>
@@ -187,15 +192,16 @@
           <div class="card-head">
             <div>
               <h2>🎮 PlayStation 5 Pro & Player</h2>
-              <p id="ps5-sub">Zero-Delay 3000lm · HDMI 2</p>
+              <p id="ps5-sub">Verificando PS5 Pro na rede…</p>
             </div>
-            <span id="ps5-badge" class="badge">Repouso</span>
+            <span id="ps5-badge" class="badge">Verificando</span>
           </div>
           <div class="grid-3">
             <button class="btn btn-gold" data-cmd="ps5" data-action="wake">Ligar Jogos</button>
             <button class="btn" data-cmd="ps5" data-action="night_mode">PS5 Noturno</button>
             <button class="btn btn-danger-outline" data-cmd="ps5" data-action="end_session">Desligar Jogos</button>
           </div>
+          <div id="ps5-pin-alert" class="diag-banner diag-warn mt-8" hidden></div>
           <div class="grid-2 mt-8">
             <button class="btn btn-sm" data-cmd="ps5" data-action="sound_mode" data-mode="atmos_impact">💥 Atmos Impact</button>
             <button class="btn btn-sm" data-cmd="ps5" data-action="sound_mode" data-mode="rpg_dialogue">🗣️ Diálogo RPG +2</button>
@@ -314,10 +320,12 @@
         <div class="card-head">
           <div>
             <h2>🔌 Tomadas Inteligentes & Trava Inverter 20A</h2>
-            <p>Medição em tempo real (Watts, Volts, Amperes, kWh e R$) sincronizada na nuvem</p>
+            <p>Consumo em kW por tomada (W, V, A, kWh e R$) sincronizado em tempo real</p>
           </div>
           <button class="btn btn-sm btn-gold" data-cmd="energy" data-action="sync">🔄 Sincronizar Tuya/Mibo</button>
         </div>
+
+        <div id="tuya-diag-banner" class="diag-banner" hidden></div>
 
         <div id="plugs-list" class="plugs-list"></div>
 
@@ -356,21 +364,39 @@
           <div class="card-head">
             <div>
               <h2>🛡️ Blindagem Anti-CEC & Portas HDMI</h2>
-              <p>Zero conflito ao ligar Projetor, Cinema ou PS5 Pro</p>
+              <p id="anti-cec-sub">Verificando estado real da trava Anti-CEC/ARC…</p>
             </div>
-            <span class="badge badge-ok">Blindado</span>
+            <span id="anti-cec-badge" class="badge">Verificando…</span>
           </div>
           <ul class="clean-list">
             <li><strong>HDMI 1 (BD/DVD · Código 10):</strong> HTPC Branco madVR</li>
             <li><strong>HDMI 2 (GAME · Código 02):</strong> PlayStation 5 Pro (40 Gbps)</li>
             <li><strong>HDMI 3 (CBL/SAT · Código 01):</strong> MacBook Pro M4 Pro</li>
-            <li><strong>Guardião Auto-DualSense:</strong> Desativado (não rouba cena por CEC)</li>
+            <li id="anti-cec-dualsense"><strong>Guardião Auto-DualSense:</strong> Verificando…</li>
+            <li id="anti-cec-onkyo"><strong>Onkyo CEC / ARC:</strong> Verificando…</li>
+            <li id="anti-cec-proj"><strong>Projetor Vidda CEC:</strong> Verificando…</li>
           </ul>
           <button class="btn btn-gold btn-block mt-10" data-scene="lock_anti_cec">🛡️ Reaplicar Trava Anti-CEC em Todos os Aparelhos</button>
 
           <hr class="sep">
-          <div class="sub-label">🗣️ Comandos de Voz Limpos na Alexa (Ponte Matter)</div>
-          <ul class="clean-list">
+          <div class="card-head">
+            <div>
+              <h3>🗣️ Ponte Matter & Alexa</h3>
+              <p id="matter-sub">Verificando Ponte Matter…</p>
+            </div>
+            <span id="matter-badge" class="badge">Verificando…</span>
+          </div>
+          <div id="matter-pairing-box" class="matter-box" hidden>
+            <div class="matter-meta">
+              <div><strong>Código Manual Matter:</strong> <code id="matter-manual-code">--</code></div>
+              <p id="matter-hint" class="help-text mt-8"></p>
+              <div id="matter-payload-text" class="help-text"></div>
+            </div>
+            <div id="matter-qr-wrap" class="matter-qr-wrap" hidden>
+              <img id="matter-qr-img" alt="QR Code Matter Alexa" width="132" height="132">
+            </div>
+          </div>
+          <ul class="clean-list mt-8">
             <li><em>"Alexa, ligar Projetor Laser"</em> → Liga <strong>só o projetor</strong></li>
             <li><em>"Alexa, ligar Cinema do Neri"</em> → Liga Projetor + Onkyo HDMI 3 + Atmos</li>
             <li><em>"Alexa, ligar PlayStation"</em> / <em>"desligar PlayStation"</em> → Liga/Desliga Jogos PS5 Pro</li>
@@ -391,13 +417,26 @@
             <a class="btn btn-gold" href="https://rodneyneridesouzajunior-netizen.github.io/central-neri-app/" target="_blank" rel="noopener">🌐 Abrir Web App 5G</a>
             <a class="btn" id="install-5g-profile" href="/iphone.mobileconfig?mode=5g">📱 Instalar no iPhone (5G)</a>
           </div>
+          <p id="cloud-publish-note" class="help-text mt-8"></p>
           <div class="mt-10" id="logout-wrap" hidden>
             <button class="btn btn-sm btn-danger-outline" id="logout-5g-btn">Encerrar Sessão 5G neste Aparelho</button>
           </div>
 
           <hr class="sep">
-          <details class="details-box">
-            <summary>🎮 Vincular PIN Remote Play do PS5 Pro (Acordar pela Rede)</summary>
+          <div class="card-head">
+            <div>
+              <h3>🎮 PlayStation 5 Pro · Rede & Remote Play</h3>
+              <p id="ps5-settings-sub">Verificando status real do PS5 Pro…</p>
+            </div>
+            <span id="ps5-settings-badge" class="badge">Verificando…</span>
+          </div>
+          <div id="ps5-settings-diag" class="diag-banner" hidden></div>
+          <div class="row-gap mt-8">
+            <button class="btn btn-sm" data-cmd="ps5" data-action="reconcile_ip">🔎 Reconciliar IP</button>
+            <button class="btn btn-sm" data-cmd="ps5" data-action="send_standby">💤 Enviar Repouso</button>
+          </div>
+          <details id="ps5-pair-details" class="details-box mt-8">
+            <summary>🔑 Vincular PIN Remote Play do PS5 Pro (8 dígitos)</summary>
             <div class="details-body">
               <p class="help-text">No PS5 Pro: Configurações → Sistema → Uso Remoto → Vincular Dispositivo.</p>
               <form id="ps5-pair-form" class="plug-form mt-8">
